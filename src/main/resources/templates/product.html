@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${product.name}">Товар</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="single-product-wrapper">
+
+    <div class="product-card">
+        <div class="product-content">
+            <div class="product-title"
+                 th:text="${product.name}">
+            </div>
+
+            <div class="product-price"
+                 th:text="'Цена: ' + ${product.price} + ' ₽'">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
