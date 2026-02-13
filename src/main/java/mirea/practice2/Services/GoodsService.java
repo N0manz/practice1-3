@@ -24,20 +24,20 @@ public class GoodsService {
         return goodsRepository.findById(id).orElse(null);
     }
 
-    public Goods save(String name, int price){
-        Goods goods = new Goods();
-        goods.setName(name);
-        goods.setPrice(price);
+    public Goods save(Goods goods){
         return goodsRepository.save(goods);
     }
 
-    public Goods updateById(int id, String name, int price){
+    public Goods updateById(int id, String name, int price, int amount, String category, String description){
         Optional<Goods> optionalGoods = goodsRepository.findById(id);
 
         if(optionalGoods.isPresent()){
             Goods goods = optionalGoods.get();
             goods.setName(name);
             goods.setPrice(price);
+            goods.setAmount(amount);
+            goods.setCategory(category);
+            goods.setDescription(description);
             return goodsRepository.save(goods);
         }
 
